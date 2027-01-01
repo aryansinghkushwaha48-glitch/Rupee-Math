@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple & Compound Interest Calculator (₹ + Steps)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; color: #1f2937; line-height: 1.5; }
+    .card { border: 1px solid #d1d5db; border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+    label { display: block; font-weight: 600; margin-top: 10px; }
+    input, select, button { width: 100%; padding: 9px; margin-top: 4px; font-size: 16px; box-sizing: border-box; }
+    button { margin-top: 14px; background: #1d4ed8; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Simple &amp; Compound Interest Calculator</h1>
+  <p>Enter an amount in rupees (₹), annual rate, and years to see both the yearly table and Class 8 formula steps.</p>
+
+  <div class="card">
+    <label for="principal">Principal Amount (P in ₹)</label>
+    <input id="principal" type="number" value="10000" min="1" />
+
+    <label for="rate">Annual Interest Rate (R in %)</label>
+    <input id="rate" type="number" value="8" step="0.1" min="0" />
+
+    <label for="years">Time Period (n in years)</label>
+    <input id="years" type="number" value="3" min="1" max="50" />
+
+    <button onclick="calculate()">Calculate Interest</button>
+  </div>
+
+  <div id="output" class="card"></div>
+
+  <script>
+    const fmt = (num) => "₹" + num.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function calculate() {
+      const P = parseFloat(document.getElementById("principal").value);
+      const R = parseFloat(document.getElementById("rate").value);
+      const n = parseInt(document.getElementById("years").value, 10);
+      if (!(P > 0) || !(R >= 0) || !(n >= 1)) return;
+
+      const si = (P * R * n) / 100;
+      const siTotal = P + si;
+      const ciAmount = P * Math.pow(1 + R / 100, n);
+      const ci = ciAmount - P;
+
+      let rows = "";
+      let bal = P;
+      for (let y = 1; y <= n; y++) {
+        const interest = (bal * R) / 100;
+        bal += interest;
+        rows += `<tr><td>Year ${y}</td><td>${fmt(interest)}</td><td>${fmt(bal)}</td></tr>`;
+      }
+
+      document.getElementById("output").innerHTML = `
+        <h2>Results</h2>
+        <p><strong>Simple Interest (SI):</strong> ${fmt(si)} (Total: ${fmt(siTotal)})</p>
+        <p><strong>Compound Interest (CI):</strong> ${fmt(ci)} (Total Amount: ${fmt(ciAmount)})</p>
+        <p><strong>Extra earned with CI:</strong> ${fmt(ci - si)}</p>
+        <h3>Formula Steps</h3>
+        <p>SI = (P × R × T) / 100 = (${P} × ${R} × ${n}) / 100 = <strong>${fmt(si)}</strong></p>
+        <p>A = P(1 + R/100)<sup>n</sup> = ${P}(1 + ${R}/100)<sup>${n}</sup> = <strong>${fmt(ciAmount)}</strong></p>
+        <p>CI = A − P = ${fmt(ciAmount)} − ${fmt(P)} = <strong>${fmt(ci)}</strong></p>
+        <h3>Year-by-Year Compounding</h3>
+        <table>
+          <thead><tr><th>Year</th><th>Interest Added</th><th>Ending Balance</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+    calculate();
+  </script>
+</body>
+</html>
