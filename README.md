@@ -5,4 +5,5 @@ It gives answer by explaining the formulas and steps
 
 A free, browser-based calculator website for quick rupee and everyday math checks with clear formulas and steps.
 
-**Live site:** https://github.io
+**Live site:** https://aryansinghkushwaha48-glitch.github.io/Rupee-Math/
+
