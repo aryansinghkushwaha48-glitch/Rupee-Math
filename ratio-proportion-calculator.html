@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ratio &amp; Proportion Calculator (₹) — Rupee Math</title>
+  <meta name="description" content="Simplify ratios and divide a rupee amount in any ratio with step-by-step Class 8 working." />
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f8; color: #18181b; padding: 24px 16px; }
+    .wrap { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    .sub { margin: 0 0 16px; color: #52525b; font-size: 0.92rem; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin: 12px 0 4px; }
+    input { width: 100%; padding: 10px; border: 1px solid #d4d4d8; border-radius: 8px; font-size: 1rem; }
+    button { margin-top: 14px; width: 100%; padding: 11px; border: none; border-radius: 8px; background: #18181b; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .box { margin-top: 16px; padding: 14px; background: #f4f4f5; border-radius: 10px; line-height: 1.6; }
+    .nav { margin-top: 20px; padding-top: 12px; border-top: 1px solid #e4e4e7; font-size: 0.9rem; display: flex; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Ratio &amp; Proportion Calculator</h1>
+    <p class="sub">Simplify A : B and split a rupee amount between two parts using Class 8 steps.</p>
+
+    <label for="total">Total Amount to Split (₹)</label>
+    <input id="total" type="number" min="0" value="1200" />
+
+    <label for="a">First Ratio Part (A)</label>
+    <input id="a" type="number" min="1" value="2" />
+
+    <label for="b">Second Ratio Part (B)</label>
+    <input id="b" type="number" min="1" value="3" />
+
+    <button type="button" onclick="solveRatio()">Calculate Steps</button>
+    <div class="box" id="out"></div>
+
+    <div class="nav">
+      <a href="index.html">Interest Calculator</a>
+      <a href="profit-loss-calculator.html">Profit &amp; Loss</a>
+      <a href="percentage-calculator.html">Percentage</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </main>
+
+  <script>
+    const fmt = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));
+
+    function solveRatio() {
+      const total = Math.max(0, parseFloat(document.getElementById('total').value) || 0);
+      const a = Math.max(1, Math.round(parseFloat(document.getElementById('a').value) || 1));
+      const b = Math.max(1, Math.round(parseFloat(document.getElementById('b').value) || 1));
+      const d = gcd(a, b);
+      const sum = a + b;
+      const shareA = (a / sum) * total;
+      const shareB = (b / sum) * total;
+
+      document.getElementById('out').innerHTML = `
+        <strong>Simplified Ratio: ${a / d} : ${b / d}</strong><br>
+        Step 1: Sum of ratio terms = ${a} + ${b} = ${sum}<br>
+        Step 2: First Share = (${a} ÷ ${sum}) × ${fmt(total)} = ${fmt(shareA)}<br>
+        Step 3: Second Share = (${b} ÷ ${sum}) × ${fmt(total)} = ${fmt(shareB)}
+      `;
+    }
+
+    solveRatio();
+  </script>
+</body>
+</html>
