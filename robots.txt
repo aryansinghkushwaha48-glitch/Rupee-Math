@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aryansinghkushwaha48-glitch.github.io/Rupee-Math/sitemap.xml
